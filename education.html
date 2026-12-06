@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Junaid - Education & Skills</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .section-padding { padding: 80px 10%; }
+        .bg-alt { background-color: #0b1120; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 50px auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: var(--secondary-color); }
+
+        /* --- Header & Nav --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 23, 42, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Education Timeline --- */
+        .timeline {
+            max-width: 850px;
+            margin: 0 auto;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 35px;
+        }
+
+        .timeline-item {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 32px;
+            width: 18px;
+            height: 18px;
+            background-color: var(--primary-color);
+            border: 3px solid var(--dark-bg);
+            border-radius: 50%;
+        }
+
+        .edu-badge {
+            display: inline-block;
+            background-color: rgba(37, 99, 235, 0.15);
+            color: #60a5fa;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item h3 {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .edu-highlights {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .edu-highlights li {
+            background-color: #0f172a;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 5px;
+            border: 1px solid #334155;
+        }
+
+        /* --- Specialized Skills & Training Grid --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .skill-header i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .skill-header h3 {
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+
+        .issuer-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #60a5fa;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Contact & Feedback --- */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            justify-content: space-between;
+        }
+
+        .contact-info, .feedback-form {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .contact-info p { margin: 20px 0; font-size: 1.2rem; }
+        .contact-info i { color: var(--primary-color); margin-right: 10px; }
+
+        .social-links-large { margin-top: 30px; }
+        .social-links-large a {
+            font-size: 2rem;
+            margin-right: 20px;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+        .social-links-large a:hover { color: var(--primary-color); }
+
+        .feedback-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feedback-form input, .feedback-form textarea {
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            background-color: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #0b1120;
+            padding: 30px 10%;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links a { margin: 0 10px; color: var(--text-muted); }
+        .footer-social a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: var(--text-muted);
+        }
+        .footer-social a:hover, .footer-links a:hover { color: var(--primary-color); }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .contact-container { flex-direction: column; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(15, 23, 42, 0.98);
+                padding: 20px 0;
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .timeline { padding-left: 25px; }
+            .timeline-item::before { left: -35px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <a href="index.html" class="logo">MJ.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="education.html" class="active">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Education Section -->
+    <section id="education" class="section-padding" style="margin-top: 70px;">
+        <h2 class="section-title">Academic Background</h2>
+        <p class="section-subtitle">
+            My academic journey reflects a consistent focus on analytical problem-solving, engineering fundamentals, and full-stack software development.
+        </p>
+
+        <div class="timeline">
+            <!-- University -->
+            <div class="timeline-item">
+                <span class="edu-badge">2023 – 2027 (Final Year)</span>
+                <h3>Bachelor of Science in Software Engineering (BSSE)</h3>
+                <h4>University of Sahiwal</h4>
+                <p>
+                    Currently pursuing my final year in Software Engineering with a strong academic standing (3.5 CGPA across recent semesters). Actively building enterprise-grade web portals, RESTful APIs, and interactive software applications.
+                </p>
+                <ul class="edu-highlights">
+                    <li>Full-Stack Web Engineering</li>
+                    <li>Database Systems & MongoDB</li>
+                    <li>Software Architecture</li>
+                    <li>Game Application Development</li>
+                </ul>
+            </div>
+
+            <!-- College / Intermediate -->
+            <div class="timeline-item">
+                <span class="edu-badge">Intermediate (FSc)</span>
+                <h3>FSc Pre-Engineering</h3>
+                <h4>Punjab College  (BISE Sahiwal)</h4>
+                <p>
+                    Completed intermediate education with a major in Mathematics, Physics, and Chemistry. Developed strong quantitative reasoning, calculus, and structured logical thinking skills essential for computer science.
+                </p>
+                <ul class="edu-highlights">
+                    <li>Mathematics & Calculus</li>
+                    <li>Applied Physics</li>
+                    <li>Analytical Problem Solving</li>
+                </ul>
+            </div>
+
+            <!-- Matriculation -->
+            <div class="timeline-item">
+                <span class="edu-badge">Secondary School Certificate</span>
+                <h3>Matriculation in Science</h3>
+                <h4>City Science School (BISE Sahiwal)</h4>
+                <p>
+                    Completed secondary school education in the Science group, establishing a solid foundation in core scientific principles, computer fundamentals, and disciplined academic study.
+                </p>
+                <ul class="edu-highlights">
+                    <li>Science Group</li>
+                    <li>Mathematics</li>
+                    <li>Computer Fundamentals</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Professional Training Section -->
+    <section id="skills" class="section-padding bg-alt">
+        <h2 class="section-title">Skills & Certified Training</h2>
+        <p class="section-subtitle">
+            Alongside my university degree, I have completed hands-on technical bootcamps and international specializations in software development, artificial intelligence, project management, and industrial safety.
+        </p>
+
+        <div class="grid-container">
+            <!-- Skill 1: Front-End Web Development -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-code"></i>
+                        <h3>Front-End Web Development</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> Bano Qabil Sahiwal</span>
+                    <p>
+                        Mastered responsive web design and modern UI/UX implementation using semantic HTML5, CSS3, Flexbox/Grid, and interactive JavaScript to build fast, mobile-first websites.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill 2: Artificial Intelligence -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Artificial Intelligence</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> Corvit Sahiwal (Huawei & NAVTTC)</span>
+                    <p>
+                        Completed intensive practical training in AI concepts, machine learning workflows, Python data handling, and intelligent automation supported by Huawei and NAVTTC.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill 3: Web Development (IBM) -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Full-Stack Web Development</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> IBM (via Coursera)</span>
+                    <p>
+                        Gained end-to-end cloud and web application development skills, covering front-end frameworks, Node.js/Express backend services, REST APIs, and GitHub version control.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill 4: Project Management (Google) -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Project Management</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> Google (via Coursera)</span>
+                    <p>
+                        Trained in Agile and Scrum methodologies, sprint planning, risk mitigation, stakeholder communication, and end-to-end software lifecycle delivery.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill 5: Business Management (University of London) -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Business Management</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> University of London (via Coursera)</span>
+                    <p>
+                        Developed core strategic management, organizational leadership, market analysis, and operational planning skills to align software products with real business goals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skill 6: Health & Safety Engineering (Khalifa University) -->
+            <div class="skill-card">
+                <div>
+                    <div class="skill-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Health & Safety Engineering</h3>
+                    </div>
+                    <span class="issuer-tag"><i class="fas fa-award"></i> Khalifa University (via Coursera)</span>
+                    <p>
+                        Acquired specialized knowledge in HSE engineering, hazard identification, and industrial risk management—bringing a compliance-first mindset to critical systems design.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Feedback Section -->
+    <section id="contact" class="section-padding">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><i class="fab fa-whatsapp"></i> +92 XXX XXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> your.email@gmail.com</p>
+                <div class="social-links-large">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="feedback-form">
+                <h3>Leave a Suggestion</h3>
+                <form id="contactForm" name="contactForm">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="tel" name="mobile" placeholder="Mobile Number" required>
+                    <input type="email" name="gmail" placeholder="Gmail Address" required>
+                    <textarea name="suggestion" placeholder="Your Suggestion / Message" rows="5" required></textarea>
+                    <button type="submit" class="btn" id="submitBtn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Other Info</a>
+            </div>
+            <p>&copy; 2026 Muhammad Junaid. All Rights Reserved.</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:your.email@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // --- Mobile Menu Logic ---
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- Google Sheets Form Submission Logic ---
+        // REPLACE THIS URL with your actual Google Apps Script Web App URL
+        const scriptURL = 'YOUR_WEB_APP_URL_HERE';
+        const form = document.forms['contactForm'];
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault(); 
+            
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Sending...';
+            submitBtn.disabled = true;
+
+            let requestBody = new FormData(form);
+
+            fetch(scriptURL, { method: 'POST', body: requestBody })
+                .then(response => {
+                    alert('Thank you! Your message has been sent successfully.');
+                    form.reset(); 
+                    submitBtn.innerHTML = originalBtnText; 
+                    submitBtn.disabled = false; 
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('Oops! Something went wrong. Please try again.');
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>
